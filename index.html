@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Our Wedding Day</title>
+        <meta
+            name="description"
+            content="A wedding day photo gallery with carousel, zoom, and sharing."
+        />
+        <meta name="theme-color" content="#9f5f4d" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <div class="bg-glow bg-glow-a" aria-hidden="true"></div>
+        <div class="bg-glow bg-glow-b" aria-hidden="true"></div>
+
+        <main class="page">
+            <header class="hero">
+                <p class="eyebrow">Forever Starts Here</p>
+                <h1>Our Wedding Day</h1>
+                <p class="subtitle">A carousel of our favorite moments</p>
+            </header>
+
+            <section class="gallery-card" aria-label="Wedding photo carousel">
+                <div class="gallery-meta">
+                    <p class="gallery-kicker">Curated Moments</p>
+                    <p class="gallery-hint" id="galleryHint">
+                        Swipe thumbnails or use the arrows to move faster.
+                    </p>
+                </div>
+
+                <div class="frame-wrap">
+                    <button
+                        class="nav-btn prev"
+                        id="prevBtn"
+                        aria-label="Previous photo"
+                    >
+                        &#10094;
+                    </button>
+
+                    <figure class="photo-frame is-loading" id="photoFrame">
+                        <div
+                            class="photo-loader"
+                            id="photoLoader"
+                            aria-hidden="true"
+                        >
+                            <span class="loader-ring"></span>
+                            <span class="loader-text">Loading moment...</span>
+                        </div>
+                        <img
+                            id="mainPhoto"
+                            alt="Wedding photo"
+                            loading="eager"
+                        />
+                        <figcaption id="photoCaption"></figcaption>
+                    </figure>
+
+                    <button
+                        class="nav-btn next"
+                        id="nextBtn"
+                        aria-label="Next photo"
+                    >
+                        &#10095;
+                    </button>
+                </div>
+
+                <div class="toolbar">
+                    <button class="action-btn" id="zoomBtn" type="button">
+                        Zoom
+                    </button>
+                    <button class="action-btn" id="shareBtn" type="button">
+                        Share
+                    </button>
+                </div>
+
+                <p class="counter" id="counter"></p>
+                <div
+                    class="thumb-strip"
+                    id="thumbStrip"
+                    aria-label="Photo thumbnails"
+                ></div>
+            </section>
+        </main>
+
+        <dialog
+            id="zoomModal"
+            class="zoom-modal"
+            aria-label="Zoomed photo viewer"
+        >
+            <div class="zoom-shell">
+                <button
+                    class="modal-close"
+                    id="closeZoom"
+                    aria-label="Close zoom view"
+                >
+                    &times;
+                </button>
+                <div class="zoom-controls">
+                    <button class="zoom-btn" id="zoomOut" type="button">
+                        -
+                    </button>
+                    <button class="zoom-btn" id="zoomIn" type="button">
+                        +
+                    </button>
+                    <button class="zoom-btn" id="resetZoom" type="button">
+                        Reset
+                    </button>
+                </div>
+                <div class="zoom-stage" id="zoomStage">
+                    <div class="zoom-canvas" id="zoomCanvas">
+                        <img id="zoomPhoto" alt="Zoomed wedding photo" />
+                    </div>
+                </div>
+            </div>
+        </dialog>
+
+        <script src="photos.js"></script>
+        <script src="app.js"></script>
+    </body>
+</html>
